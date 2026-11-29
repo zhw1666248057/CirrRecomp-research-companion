@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CirrRecomp assessment row (companion output format)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "Case ID",
+    "Guideline",
+    "Etiological control",
+    "Ascites / diuretics",
+    "HE / treatment",
+    "Variceal bleeding",
+    "Required duration",
+    "Liver function",
+    "Final assessment"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "Final assessment": {
+            "const": "Not applicable (etiology)"
+          }
+        },
+        "required": [
+          "Final assessment"
+        ]
+      },
+      "then": {
+        "required": [
+          "not_applicable_reason"
+        ],
+        "properties": {
+          "not_applicable_reason": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "Case ID": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Guideline": {
+      "enum": [
+        "VII",
+        "VIII"
+      ]
+    },
+    "Etiological control": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not applicable (etiology)",
+        "Not met"
+      ]
+    },
+    "Ascites / diuretics": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not met"
+      ]
+    },
+    "HE / treatment": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not met"
+      ]
+    },
+    "Variceal bleeding": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not met"
+      ]
+    },
+    "Required duration": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not met"
+      ]
+    },
+    "Liver function": {
+      "enum": [
+        "Insufficient information",
+        "Met",
+        "Not met"
+      ]
+    },
+    "Final assessment": {
+      "enum": [
+        "Insufficient information",
+        "Not applicable (etiology)",
+        "Not recompensated",
+        "Recompensated"
+      ]
+    },
+    "not_applicable_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "criterion_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "evidence",
+          "missing_facts",
+          "clinician_questions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {
+            "enum": [
+              "Etiological control",
+              "Ascites / diuretics",
+              "HE / treatment",
+              "Variceal bleeding",
+              "Required duration",
+              "Liver function"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "missing_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clinician_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
