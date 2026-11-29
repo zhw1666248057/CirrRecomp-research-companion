@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this research companion separately from the private Agent and any associated study."
+title: "CirrRecomp-Agent research companion"
+type: software
+authors:
+  - name: "CirrRecomp project contributors"
+version: 0.1.0
+date-released: 2026-11-29
+repository-code: "https://github.com/zhw1666248057/CirrRecomp-research-companion"
+url: "https://cirrrecomp.com/"
+abstract: "Output specifications and agreement-evaluation utilities. The private clinical inference implementation is not included."
